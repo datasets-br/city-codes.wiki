@@ -1,3 +1,7 @@
+1. Ordenar por lexlabel, UF
+2. Construir a partir de lista IBGE
+3. Acrescentar Wikidata-ID
+4. Acrescentar intervalos de CEP
 
 ## Ordenar por lexlabel, UF
 Como é a chave primária, não há repetições a serem ordenadas por nome.
