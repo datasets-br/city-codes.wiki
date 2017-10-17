@@ -1,10 +1,12 @@
-1. Ordenar por lexlabel, UF
+1. Ordenar por nome, UF
 2. Construir a partir de lista IBGE
 3. Acrescentar Wikidata-ID
 4. Acrescentar intervalos de CEP
 
-## Ordenar por lexlabel, UF
-Como é a chave primária, não há repetições a serem ordenadas por nome.
+## Ordenar por nome, UF
+Opção para aproximar grafias parecidas, e destacar eventuais erros ou duplicações.
+
+Poderia ordenar por URNLEX, que corresponde a UF, nome. Como é a chave primária, não há repetições a serem ordenadas por nome.
 
 Ideal mudar a estrutura e usar como duas primeiras colunas. No SQL pode-se obter por VIEW a expressão desta chave como concatenação de campos.
 
