@@ -88,3 +88,12 @@ DDD 97 – Coari – AM
 DDD 98 – São Luís – MA
 DDD 99 – Imperatriz – MA
 ```
+
+## Preparo da resolução do PGCN
+Ver também [planilha limpa](https://docs.google.com/spreadsheets/d/1C6Z9UsGID_9ITFytud5rwQRelRIXHmZmAn5Zia-kdF8/edit?usp=sharing).
+
+1. `wget http://www.anatel.gov.br/legislacao/resolucoes/16-2001/383-resolucao-263`
+2. Elininar todas as ocorrências de `<span style="text-decoration: line-through;">\d\d</span>`
+3. Limpar as linhas contendo regex `(\d\d)\s*<br\s*/?>.+`
+4. Limpar todos os "Incluído..." da coluna de nomes.
+
