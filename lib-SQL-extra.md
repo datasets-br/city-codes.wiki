@@ -27,3 +27,14 @@ COPY (
      ON c.state=ddd.uf AND c.lexlabel=ddd.namelex  -- or synonym
 ) TO '/tmp/lixo.csv' CSV HEADER;
 ```
+
+Para gerar o novo arquivo, todavia, verificar como estava sendo realizada a ordenação,
+
+```sql
+COPY (
+  SELECT c.name, c.state, c.wdid, c.idibge, c.lexlabel, c.creation, c.extinction, 
+       c.postalcode_ranges, c.notes
+  FROM dataset.vw2_br_city_codes c
+  ORDER BY 1,2  -- ou seria 1,5?
+) TO '/tmp/lixo_cit.csv' CSV HEADER;
+```
