@@ -1,3 +1,11 @@
+NEW LIXO
+
+* Formato JSON alternativo do Overpass (não-turbo), https://help.openstreetmap.org/questions/24126/overpassapi-different-json-formats
+* Vue Gist (ver sandbox) de base para demo de estado/cidade e prefixo de cep (CRP), https://gist.github.com/gilcierweb/82b4bb3dd1cd5c0e195c566520f7db8a
+* Vue, mais um simplezinho, https://codepen.io/ottonascarella/pen/eZGRJq
+
+
+-----
 
 Obtendo mapa no OpenStreetMap
 
