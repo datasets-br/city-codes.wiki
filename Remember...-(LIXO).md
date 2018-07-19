@@ -1,7 +1,11 @@
 NEW LIXO
 
+* Diagramas: https://github.com/wandernauta/yuml
+
 * Formato JSON alternativo do Overpass (não-turbo), https://help.openstreetmap.org/questions/24126/overpassapi-different-json-formats
+
 * Vue Gist (ver sandbox) de base para demo de estado/cidade e prefixo de cep (CRP), https://gist.github.com/gilcierweb/82b4bb3dd1cd5c0e195c566520f7db8a
+
 * Vue, mais um simplezinho, que funciona mal ... https://codepen.io/ottonascarella/pen/eZGRJq   e as dicas Vue gerais: um monte de divs em https://codepen.io/setholito/pen/VPwygN e o basico em https://vuejs.org/v2/guide/forms.html
 
 
