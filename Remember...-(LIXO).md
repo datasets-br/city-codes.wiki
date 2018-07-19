@@ -1,5 +1,7 @@
 NEW LIXO
 
+* Nome de campo e semântica: ver name e https://pending.schema.org/termCode dentro de https://pending.schema.org/DefinedTerm . cada grupo pode estar em https://pending.schema.org/inDefinedTermSet ou https://pending.schema.org/inCodeSet  ... Por exemplo a sigla *BR* está *inCodeSet* "ISO 3166-1 alpha-2".
+
 * Diagramas: https://github.com/wandernauta/yuml
 
 * Formato JSON alternativo do Overpass (não-turbo), https://help.openstreetmap.org/questions/24126/overpassapi-different-json-formats
