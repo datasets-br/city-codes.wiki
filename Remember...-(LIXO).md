@@ -1,5 +1,9 @@
 NEW LIXO
 
+* usar `wdtaxonomy` ("extract taxonomies from Wikidata") para listar o que há! ver antiga discussão. Tem também o https://github.com/maxlath/wikidata-cli etc.  Ver https://github.com/nichtich/wikidata-taxonomy 
+
+* service de name resolver, por ficha catalográfica: http://id.loc.gov/vocabulary/iso639-2/cze
+
 * Nome de campo e semântica: ver name e https://pending.schema.org/termCode dentro de https://pending.schema.org/DefinedTerm . cada grupo pode estar em https://pending.schema.org/inDefinedTermSet ou https://pending.schema.org/inCodeSet  ... Por exemplo a sigla *BR* está *inCodeSet* "ISO 3166-1 alpha-2".
 
 * Diagramas: https://github.com/wandernauta/yuml
