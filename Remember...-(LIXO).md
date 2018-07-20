@@ -1,3 +1,28 @@
+GERAL
+```
+wdtaxonomy Q753113
+region of Brazil (Q753113) •32 ×5 ↑↑↑
+
+wdtaxonomy Q753113 -P P31
+region of Brazil (Q753113) •32 ×5
+├──North Region, Brazil (Q478465) •53
+├──Central-West Region, Brazil (Q980175) •46
+├──Southern Brazil (Q1060042) •51
+├──Southeast Region (Q1088815) •49
+└──Northeast Region (Q1136194) •54
+
+wdtaxonomy Q1923776
+civil code (Q1923776) •27 ×12 ↑↑↑
+└──Brazilian Civil Code (Q2981450) •5 ×2 ↑
+
+wdtaxonomy Q2981450 -P P31
+Brazilian Civil Code (Q2981450) •5 ×2
+├──Brazilian Civil Code of 1916 (Q55663950) •1 ↑↑
+└──Brazilian Civil Code of 2002 (Q55664816) ↑↑
+
+wdtaxonomy Q1923776 -P P31  # mostra diversas falhas da Wikidata
+```
+
 NEW LIXO
 
 * usar `wdtaxonomy` ("extract taxonomies from Wikidata") para listar o que há! ver antiga discussão. Tem também o https://github.com/maxlath/wikidata-cli etc.  Ver https://github.com/nichtich/wikidata-taxonomy 
