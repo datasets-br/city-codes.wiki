@@ -12,3 +12,12 @@ A modificação de 2015 nem reforça que é referente a um fragmento, apenas dec
 
 > Anexo II à Resolução nº 263, de 8 de junho de 2001 – Plano Geral de Códigos Nacionais, Anexo ao Regulamento de Numeração do STFC, aprovado pela Resolução nº 86, de 30 de dezembro de 1998
 
+---
+
+Em 2014 o anexo alterou o DDD de ITAGUARA, de 37 para 31. 
+
+> ANEXO II À RESOLUÇÃO Nº 631, DE 11 DE FEVEREIRO DE 2014
+
+> Plano Geral de Códigos Nacionais, Anexo ao Regulamento de Numeração do STFC, aprovado pela Resolução nº 86, de 30 de dezembro de 1998, alterado pela Resolução nº 263, de 8 de junho de 2001
+
+de qualquer forma o link em "Anexo" remete à norma de 1998.
