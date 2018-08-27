@@ -4,6 +4,8 @@
 4. Acrescentar intervalos de CEP
 
 ## Ordenar por nome, UF
+PERIGO, ver decisão revisada em https://github.com/datasets-br/city-codes/issues/11
+
 Opção para aproximar grafias parecidas, e destacar eventuais erros ou duplicações.
 
 Poderia ordenar por URNLEX, que corresponde a UF, nome. Como é a chave primária, não há repetições a serem ordenadas por nome.
