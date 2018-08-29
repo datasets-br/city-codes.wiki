@@ -6,14 +6,14 @@ Genereal prepare:
           CREATE SERVER files FOREIGN DATA WRAPPER file_fdw;
 ```
 
-## Loading the city-codes 
+## Loading and saving the city-codes 
 
 ```sh
 wget -O /tmp/br_city_codes.csv -c https://raw.githubusercontent.com/datasets-br/city-codes/master/data/br-city-codes.csv
 ```
 After it, add the script below to get the table:
 ```sql
-	  DROP FOREIGN TABLE IF EXISTS tmpcsv_br_state_codes CASCADE;
+	  DROP FOREIGN TABLE IF EXISTS tmpcsv_br_city_codes CASCADE;
 	  CREATE FOREIGN TABLE tmpcsv_br_city_codes (
 		name text,
 		state text,
@@ -30,6 +30,25 @@ After it, add the script below to get the table:
 	     format 'csv', 
 	     header 'true'
 	  );
+
+-- To optimize indexing, etc.
+-- CREATE MATERIALIZED VIEW mvw_br_city_codes AS SELECT * FROM  tmpcsv_br_city_codes;
+
+-- To alter table with new columns, etc.
+--CREATE TABLE br_city_codes AS SELECT * FROM  tmpcsv_br_city_codes;
+--ALTER TABLE br_city_codes ADD COLUMN abbrev3 text;
+-- UPDATE br_city_codes SET abbrev3=abbrev FROM tmpcsv_anatel2013_abrevs3 a 
+-- WHERE a.state=br_city_codes.state AND a.ddd=br_city_codes.ddd 
+--  AND name2lex(unaccent(lower(a.name)))=br_city_codes."lexLabel";
+
+-- copy back to CSV:
+COPY (
+  select name, state, "wdId", "idIBGE", "lexLabel", creation, extinction,
+     "postalCode_ranges", ddd, abbrev3, notes  
+   from br_city_codes ORDER BY std_collate(name), name, state 
+) to '/tmp/atualizacao.csv' CSV HEADER
+
+
 ```
 
 ## Loading external data
@@ -60,4 +79,16 @@ CREATE FOREIGN TABLE tmpcsv_ibge_cities (
        format 'csv', 
        header 'true'
 );
+
+----
+-- Anatel 3 letras
+-- after cp data/dump_etc/anatel2013-abrevs3letras.csv /tmp
+CREATE FOREIGN TABLE tmpcsv_anatel2013_abrevs3 (
+  state text, abbrev text, name text, ddd int
+) SERVER csv_files OPTIONS (
+     filename '/tmp/anatel2013-abrevs3letras.csv',
+       format 'csv',
+       header 'false'
+);
+
 ```
