@@ -3,6 +3,17 @@
 E a referência de grade, afinal usar qual? Citam "SF 23" ou "SF-23": 
  [ref1](https://edisciplinas.usp.br/pluginfile.php/1738554/mod_resource/content/1/PTR0101%20-%20Proje%C3%A7%C3%A3o%20UTM%20v2015.pdf), [ref2](http://www2.ic.uff.br/Graduacao/files/000021.pdf) e IBGE.
 
+## Reversibilidade
+
+```sql
+SELECT st_astext(st_transform(st_transform(
+   ST_GeomFromText('POINT(-46.633947 -23.550394)',4326), 32723), 4326
+));  -- bom ~ POINT(-46.633947 -23.550394)
+SELECT st_astext(st_transform(st_transform( 
+   ST_GeomFromText('POINT(-38.542778 -3.718333)',4326), 32723), 4326
+));  -- bom ~ POINT(-38.542778 -3.718333)
+```
+
 ## How to convert usual WSG84 to UTM of specific cell?
 
 As we see below, there are a "UTM standard" (what the specific *official name*?) where we express the coordinates not global bot the cell-coordinates.  
