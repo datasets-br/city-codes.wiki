@@ -41,3 +41,11 @@ FROM  ne_10m_admin_1_states_provinces where iso_3166_2 like 'BR-%';
  BR-TO      | Tocantins           |   278973
  BR-GO      | Goiás               |   341247
  BR-DF      | Distrito Federal    |     5792
+
+Usando correcao 
+```sql
+SELECT iso_3166_2, name_pt, round(st_area(st_buffer(geom,0.003),true)::numeric/1000000.0) area_km2,
+    get_utmzone_bydump(geom)  utm_urid, st_area(st_transform(st_setsrid(geom,4326),32724))/1000000  
+FROM  ne_10m_admin_1_states_provinces where iso_3166_2='BR-SE';
+```
+A área esperada (Wikipedia) é maior, foi necessário buffer de 0.003 (geography) para equiparar.
