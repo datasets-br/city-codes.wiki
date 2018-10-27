@@ -34,6 +34,7 @@ After it, add the script below to get the table:
 
 -- To optimize indexing, etc.
 -- CREATE MATERIALIZED VIEW mvw_br_city_codes AS SELECT * FROM  tmpcsv_br_city_codes;
+-- CREATE INDEX idx_citybr ON mvw_br_city_codes("idIBGE");
 
 -- To alter table with new columns, etc.
 --CREATE TABLE br_city_codes AS SELECT * FROM  tmpcsv_br_city_codes;
