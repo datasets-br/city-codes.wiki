@@ -18,7 +18,7 @@ After it, add the script below to get the table:
 		name text,
 		state text,
 		"wdId" text,
-		"idIBGE" text,
+		"idIBGE" int,
 		"lexLabel" text,
 		creation integer,
 		extinction integer,
