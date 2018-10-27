@@ -24,6 +24,7 @@ After it, add the script below to get the table:
 		extinction integer,
 		"postalCode_ranges" text,
 		ddd integer,
+                abbrev3 text,
 		notes text
 	  ) SERVER files OPTIONS ( 
 	     filename '/tmp/br_city_codes.csv', 
@@ -46,8 +47,7 @@ COPY (
   select name, state, "wdId", "idIBGE", "lexLabel", creation, extinction,
      "postalCode_ranges", ddd, abbrev3, notes  
    from br_city_codes ORDER BY std_collate(name), name, state 
-) to '/tmp/atualizacao.csv' CSV HEADER
-
+) to '/tmp/atualizacao.csv' CSV HEADER;
 
 ```
 
