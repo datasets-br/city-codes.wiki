@@ -21,19 +21,28 @@ CREATE or replace FUNCTION abbrev.drop_prep_pt(
 $f$ LANGUAGE SQL IMMUTABLE;
 
 ----
+
 CREATE or replace FUNCTION abbrev.letters3_by_rule_from_array(
 	p_list text[], -- the name spplited into array
 	p_rule text -- the rule to be used to obtain the 3-letter abbreviation 
 ) RETURNS text AS $f$
    SELECT substr(x,1,3)
-   FROM ( SELECT CASE 
+   FROM ( SELECT CASE -- 1=first word, 9=last word
      WHEN $2='cut1' THEN  array_to_string($1,'')
      WHEN $2='init1_cutcons1' THEN  abbrev.consoants( array_to_string($1,''), true )
      WHEN $2='init1_cut2' and array_length($1,1)>1 
           THEN substr($1[1],1,1) || array_to_string($1[2:],'')
-     WHEN $2='inits12_initlast'  and array_length($1,1)>2  
+     WHEN $2='inits12_init9'  and array_length($1,1)>2  
           THEN substr($1[1],1,1) || substr($1[2],1,1) || substr($1[array_upper($1,1)],1,1)
-     WHEN $2='cut1last1' AND length($1[1])>2 THEN  substr($1[1],1,2) || substr($1[1], length($1[1]), 1)
+     WHEN $2='cut1last1' AND length($1[1])>2 
+          THEN substr($1[1],1,2) || substr($1[1], length($1[1]), 1)
+     WHEN $2='cut9' AND length($1[1])>1 THEN  $1[array_upper($1,1)]
+     WHEN $2='init1_cut9' AND length($1[1])>1 
+          THEN substr($1[1],1,1) || $1[array_upper($1,1)]
+     WHEN $2='init9_cutcons' AND length($1[1])>1 
+          THEN abbrev.consoants( $1[array_upper($1,1)], true )
+     WHEN $2='init1_cutcons9' AND length($1[1])>1 
+          THEN substr($1[1],1,1) ||  abbrev.consoants( $1[array_upper($1,1)], true )
      ELSE NULL
      END
    ) t(x)
@@ -49,15 +58,20 @@ CREATE or replace FUNCTION abbrev.apply_rules(
   FROM regexp_split_to_array( upper(unaccent(trim(p_x))) , '[\s\.,;\-]+') t(x),
   LATERAL ( VALUES 
     ('r01', abbrev.letters3_by_rule_from_array(x,'cut1') )
-    ,('r02', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'inits12_initlast') )
+    ,('r02', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'inits12_init9') )
     ,('r03', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'init1_cut2') )
     ,('r04', abbrev.letters3_by_rule_from_array(x,'init1_cutcons1') )
-    -- ,('r15', abbrev.letters3_by_rule_from_array(x,'cut1last1') )
+    ,('r15', abbrev.letters3_by_rule_from_array(x,'cut9') )
+    ,('r16', abbrev.letters3_by_rule_from_array(x,'init9_cutcons') )
+    ,('r17', abbrev.letters3_by_rule_from_array(x,'cut1last1') )
   ) t2(rule,val) 
   WHERE x IS NOT NULL AND val IS NOT NULL
  ) t3 
  WHERE dupval is null OR dupval!=val
 $f$ LANGUAGE SQL IMMUTABLE;
+
+-- falta score de qualidade das regras: os mais usados nas listagens tidas como de "boas siglas"
+-- terão maior score.
 ```
 
 Usando nas estatísticas das abreviações conhecidas:
