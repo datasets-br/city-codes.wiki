@@ -57,3 +57,76 @@ CREATE FUNCTION abbrev.apply_rules(
  WHERE dupval is null OR dupval!=val
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
+
+Usando nas estatísticas das abreviações conhecidas:
+
+```sql
+-- full
+SELECT count(*) n, 
+       count(*) FILTER (WHERE candidatas?abbrev3) as n_bate, 
+       count(*) FILTER (WHERE uf='SP') as n_sp, 
+       count(*) FILTER (WHERE uf='SP' AND candidatas?abbrev3) as n_sp_bate 
+  FROM (
+    SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
+    FROM brcodes_city where abbrev3 is not null
+  )  t;
+
+-- not SP:
+SELECT count(*) n, 
+       count(*) FILTER (WHERE candidatas?abbrev3) as n_bate 
+  FROM (
+    SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
+    FROM brcodes_city where abbrev3 is not null AND uf!='SP'
+  )  t ;
+
+-- not SP:
+SELECT t2.rv, count(*) n
+  FROM (
+    SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
+    FROM brcodes_city where abbrev3 is not null AND uf!='SP'
+  )  t, jsonb_each_text(candidatas) t2(rk,rv) 
+  WHERE candidatas?abbrev3 -- achou alguma regra
+  GROUP BY 1
+  ORDER BY 1
+;
+
+-- SP:
+SELECT t2.rv, count(*) n
+  FROM (
+    SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
+    FROM brcodes_city where abbrev3 is not null AND uf='SP'
+  )  t, jsonb_each_text(candidatas) t2(rk,rv) 
+  WHERE candidatas?abbrev3 -- achou alguma regra
+  GROUP BY 1
+  ORDER BY 1
+;
+
+```
+Resultado geral:
+
+n   | n_bate | n_sp | n_sp_bate 
+-----|------|----|----------
+ 4503 |    887 |  645 |       295
+
+### Resultados SP
+
+rv |  n  
+----|-----
+ r1 | 295
+ r2 |  35
+ r3 |  73
+ r4 | 261
+
+### Resultados não-SP:
+
+n   | n_bate 
+-----|--------
+ 3858 |    592
+
+rv |  n  
+----|-----
+ r1 | 592
+ r2 |  96
+ r3 | 265
+ r4 | 522
+
