@@ -102,13 +102,13 @@ Percentual|          | 20%    | 14%
 ### Resultados SP
 Percentuais relativos ao total de municípios em São Paulo (645).
 
-regra|tem|tem_perc|bate|bate_perc
------|---|--------|----|-------
-r01   |645|100%  |88  |14%
-r02   |53 |8%    |32  |5%
-r03   |219|34%   |22  |3%
-r04   |566|88%   |153 |24%
-(total)|371|57%   |295 |46%
+regra|tem|tem_perc|bate|bate_perc|bate_percTot
+-----|---|--------|----|-------|------
+r01   |645|100%  |88  | 30%	|14%
+r02   |53 |8%    |32  | 11%	|5%
+r03   |219|34%   |22  | 7%	|3%
+r04   |566|88%   |153 | 52%	|24%
+(total)|371|57%  |295 | 100%	|46%
 
 Como na análise subjetiva o conjunto foi considerado de "de qualidade", o valor de 46% do total fazendo uso das quatro regras, passa a ser um valor de referência para boa qualidade.
 
@@ -119,9 +119,9 @@ PS: as médias são apenas indicativos do número de casos em que uma regra pode
 ### Resultados Anatel não-SP:
 Além das regras de formação deve-se acrescentar regras de penalização, tais como "letra ausente no nome" ou "sequência fora de ordem".
 
-n    | bate 
------|--------
-3858 | 592
+total| bate  | bate_percTot
+-----|-------|-----
+3858 | 592   |15,3%
 
 regra | tem  | tem_perc | bate | bate_perc | bate_percTot
 ------|---|-------|------|----|----
