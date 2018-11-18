@@ -47,10 +47,10 @@ CREATE FUNCTION abbrev.apply_rules(
   SELECT *, lag(val) OVER (order by val,rule) dupval
   FROM regexp_split_to_array( upper(unaccent(trim(p_x))) , '[\s\.,;\-]+') t(x),
   LATERAL ( VALUES 
-    ('r1', abbrev.letters3_by_rule_from_array(x,'cut1') ),
-    ('r2', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'inits12_initlast') ),
-    ('r3', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'init1_cut2') ),
-    ('r4', abbrev.letters3_by_rule_from_array(x,'init1_cutcons1') )
+    ('r01', abbrev.letters3_by_rule_from_array(x,'cut1') ),
+    ('r02', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'inits12_initlast') ),
+    ('r03', abbrev.letters3_by_rule_from_array(abbrev.drop_prep_pt(x),'init1_cut2') ),
+    ('r04', abbrev.letters3_by_rule_from_array(x,'init1_cutcons1') )
   ) t2(rule,val) 
   WHERE x IS NOT NULL AND val IS NOT NULL
  ) t3 
@@ -79,24 +79,14 @@ SELECT count(*) n,
     FROM brcodes_city where abbrev3 is not null AND uf!='SP'
   )  t ;
 
--- not SP:
-SELECT t2.rv, count(*) n
-  FROM (
-    SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
-    FROM brcodes_city where abbrev3 is not null AND uf!='SP'
-  )  t, jsonb_each_text(candidatas) t2(rk,rv) 
-  WHERE candidatas?abbrev3 -- achou alguma regra
-  GROUP BY 1
-  ORDER BY 1
-;
-
--- SP:
-SELECT t2.rv, count(*) n
+------ principal:
+-- SP:  (depois trocar por =! 'SP')
+SELECT t2.rv, count(*) n, count(*) FILTER (WHERE t2.rk=t.abbrev3) n_bate 
   FROM (
     SELECT name, uf, abbrev3, abbrev.apply_rules(name) as candidatas 
     FROM brcodes_city where abbrev3 is not null AND uf='SP'
   )  t, jsonb_each_text(candidatas) t2(rk,rv) 
-  WHERE candidatas?abbrev3 -- achou alguma regra
+  WHERE candidatas is not null AND candidatas!='{}'::jsonb 
   GROUP BY 1
   ORDER BY 1
 ;
@@ -104,29 +94,43 @@ SELECT t2.rv, count(*) n
 ```
 Resultado geral:
 
-n   | n_bate | n_sp | n_sp_bate 
------|------|----|----------
- 4503 |    887 |  645 |       295
+&nbsp;    |   n      | n_bate | n_sp 
+----------|----------|--------|----
+Contagem  | **4503** |    887 | 645 
+Percentual|          | 20%    | 14%  
 
 ### Resultados SP
+Percentuais relativos ao total de municípios em São Paulo (645).
 
-rv |  n  
-----|-----
- r1 | 295
- r2 |  35
- r3 |  73
- r4 | 261
+regra|tem|tem_perc|bate|bate_perc
+-----|---|--------|----|-------
+r01   |645|100%  |88  |14%
+r02   |53 |8%    |32  |5%
+r03   |219|34%   |22  |3%
+r04   |566|88%   |153 |24%
+(total)|371|57%   |295 |46%
 
-### Resultados não-SP:
+Como na análise subjetiva o conjunto foi considerado de "de qualidade", o valor de 46% do total fazendo uso das quatro regras, passa a ser um valor de referência para boa qualidade.
 
-n   | n_bate 
+Conclui-se que as regras mais usadas são r4, r1, r2, r3 nesta ordem. O créscimo de mais uma ou duas regras seria suficiente para amostrar mais de 50% dos municípios.  
+
+PS: as médias são apenas indicativos do número de casos em que uma regra pode ser obtida (e sem colisão com regra anterior).
+
+### Resultados Anatel não-SP:
+Além das regras de formação deve-se acrescentar regras de penalização, tais como "letra ausente no nome" ou "sequência fora de ordem".
+
+n    | bate 
 -----|--------
- 3858 |    592
+3858 | 592
 
-rv |  n  
-----|-----
- r1 | 592
- r2 |  96
- r3 | 265
- r4 | 522
+regra | tem  | tem_perc | bate | bate_perc | bate_percTot
+------|---|-------|------|----|----
+r01   | 3858 | 100%    | 139   | 23%      | 4%
+r02   | 432  | 11%     | 82    | 14%     | 2%
+r03   | 1707 | 44%     | 100   | 17%     | 3%
+r04   | 3447 | 89%     | 271   | 46%     | 7%
+total | 2361 | 61%     | 592   | 100%    | 15%
 
+O percentual do total de casos que batem é o principal indicador: mostra a baixa qualidade das siglas da Anatel. 
+
+O espectro de uso (bate_perc) é o mesmo que SP, sugerindo que esse perfil é independente da perda de qualidade por colisão.
