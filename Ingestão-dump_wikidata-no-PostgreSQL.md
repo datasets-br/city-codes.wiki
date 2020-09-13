@@ -26,11 +26,22 @@ CREATE or replace FUNCTION ingest.wikidatafolder_input_files(
   ), t3 AS ( 
     SELECT t1.statename, t1.f as fpath, t2.f2 as fname
     FROM t1, LATERAL pg_ls_dir(t1.f) t2(f2)
-    -- WHERE f2 is json
+    WHERE f2 ~ '\.json$'
 ) 
   SELECT statename, fname,
          to_jsonb( pg_stat_file(f) ) || jsonb_build_object('fpath',fpath) fmeta,
          pg_read_file(f,true)::jsonb as jcontent
   FROM  ( SELECT *, fpath ||'/'|| fname as f FROM t3 ) t4
 $f$ language SQL immutable;
+
+CREATE TABLE cache_wikidata_city AS 
+  SELECT cityname, fname, jcontent->>'id' AS wikidata_id, 
+      (jcontent->'claims'->'P402'->0->>'value')::bigint AS osm_id, 
+      (jcontent->'claims'->'P1585'->0->>'value')::bigint AS local_id
+  FROM ingest.wikidatafolder_input_files()
+;
+-- confirmar no OSM com relation https://www.openstreetmap.org/relation/{osm_id}
+-- e conferindo tags 'IBGE:GEOCODIGO' (mesmo que local_id), 'admin_level' (8 para municípios),
+--   'boundary' (administrative), 'type'  (boundary) e wikidata	(mesmo código com "Q").
+
 ```
