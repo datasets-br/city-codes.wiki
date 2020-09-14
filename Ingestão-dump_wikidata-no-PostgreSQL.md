@@ -47,3 +47,14 @@ CREATE TABLE cache_wikidata_city AS
 -- CORRECAO DE BRASILIA (nao usar o código da UF (53) mas do município
 update cache_wikidata_city set local_id=5300108 where wikidata_id='Q2844' and osm_id='2758138';
 ```
+## Regatando do modelo antigo
+
+```sql
+select 
+  COALESCE(w.osm_id::bigint,-76*10000000 -ibge_id::bigint) osm_id, 
+  76 as jurisd_base_id, ibge_id AS jurisd_local_id,
+  c.name, c.state AS parent_abbrev  
+from  ingest.city c 
+      LEFT JOIN cache_wikidata_city w ON 'Q'||c.wikidata_id=w.wikidata_id AND w.local_id::int=ibge_id
+;
+```
