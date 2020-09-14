@@ -1,4 +1,4 @@
-Códigos IBGE dos municípios do Brasil: https://www.ibge.gov.br/explica/codigos-dos-municipios.php
+Códigos IBGE dos municípios do Brasil atualizado pelo IBGE em 2018: https://www.ibge.gov.br/explica/codigos-dos-municipios.php
 
 city-codes Wiki. See *pages* in the side-bar or:
 
