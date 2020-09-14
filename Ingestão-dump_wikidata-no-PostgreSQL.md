@@ -44,4 +44,6 @@ CREATE TABLE cache_wikidata_city AS
 -- e conferindo tags 'IBGE:GEOCODIGO' (mesmo que local_id), 'admin_level' (8 para municípios),
 --   'boundary' (administrative), 'type'  (boundary) e wikidata	(mesmo código com "Q").
 
+-- CORRECAO DE BRASILIA (nao usar o código da UF (53) mas do município
+update cache_wikidata_city set local_id=5300108 where wikidata_id='Q2844' and osm_id='2758138';
 ```
