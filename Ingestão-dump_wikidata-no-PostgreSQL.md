@@ -61,6 +61,7 @@ COPY (
     c.wikidata_id, c.lexlabel, c.isolabel_ext, c.ddd, c.info
   FROM ingest.city c 
        LEFT JOIN cache_wikidata_city w ON 'Q'||c.wikidata_id=w.wikidata_id AND w.local_id::int=ibge_id
+  ORDER BY 2,3
 ) TO '/tmp/jurisdiction.csv' CSV HEADER
 ;
 ```
